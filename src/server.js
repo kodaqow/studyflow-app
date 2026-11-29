@@ -5,11 +5,19 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// 1. Middleware
+// Middleware
 app.use(express.json()); // Čtení JSON těla požadavků
-app.use(express.static(path.join(__dirname, '../public'))); // Připraví frontend
+app.use(express.static(path.join(__dirname, '../public')));
 
-// 2. Testovací endpoint
+// Endpointy
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, '../public/html/landing-page.html'));
+});
+
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'Endpoint neexistuje.' });
+});
+
 app.get('/api/status', (req, res) => {
   res.json({
     status: 'ok',
@@ -18,24 +26,19 @@ app.get('/api/status', (req, res) => {
   });
 });
 
-// 3. Endpointy
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, '../public/html/landing-page.html'));
-});
-
-// 4. API routy
+// API routy
 // const authRoutes = require('./routes/auth');
 // const courseRoutes = require('./routes/courses');
 // app.use('/api/auth', authRoutes);
 // app.use('/api/courses', courseRoutes);
 
-// 5. Ošetření chyb
+// Ošetření chyb
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ error: 'Interní chyba serveru.' });
 });
 
-// 6. Spuštění serveru
+// Spuštění serveru
 if (require.main === module) {
   app.listen(PORT, () => {
     const env = process.env.NODE_ENV || 'development';
