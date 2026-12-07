@@ -5,6 +5,22 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+app.use(express.json());
+
+app.get('/api/test-db', async (req, res) => {
+  try {
+    const pool = await poolPromise;
+    const result = await pool.request().query('SELECT DB_NAME() AS aktivni_db');
+    res.json({ stav: 'OK', databaze: result.recordset[0].aktivni_db });
+  } catch (err) {
+    res.status(500).json({ stav: 'Chyba', detail: err.message });
+  }
+});
+
+app.listen(process.env.PORT || 3000, () => {
+  console.log('Server běží na portu 3000');
+});
+
 // 1. Middleware
 app.use(express.json()); // Čtení JSON těla požadavků
 app.use(express.static(path.join(__dirname, '../public'))); // Připraví frontend
