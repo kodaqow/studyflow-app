@@ -1,7 +1,7 @@
 USE DovhopiatViacheslav;
 GO
 
--- 1. Uživatelé
+-- 1. Uživatelé (studenti a učitelé)
 INSERT INTO SF_Users (jmeno, prijmeni, email, heslo_hash, role) VALUES
 (N'Jan', N'Novák', N'novak@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'teacher'),
 (N'Eva', N'Králová', N'kralova@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'teacher'),
