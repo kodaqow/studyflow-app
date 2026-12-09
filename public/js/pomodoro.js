@@ -1,5 +1,5 @@
-let endTime;   // cas konce odpoctu v ms
-let timerId;   // identifikator casovace
+let endTime;   // Cas konce odpoctu v ms
+let timerId;   // Identifikator casovace
 
 function startTimer(seconds) {
   endTime = Date.now() + seconds * 1000;
