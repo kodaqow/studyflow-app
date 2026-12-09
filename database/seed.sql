@@ -1,73 +1,167 @@
-USE DovhopiatViacheslav;
-GO
-
--- 1. Uživatelé (studenti a učitelé)
-INSERT INTO SF_Users (jmeno, prijmeni, email, heslo_hash, role) VALUES
+-- 1. Uzivatele
+INSERT INTO SF_Users (Jmeno, Prijmeni, Email, Heslo_hash, Role) VALUES
 (N'Jan', N'Novák', N'novak@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'teacher'),
 (N'Eva', N'Králová', N'kralova@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'teacher'),
+(N'Petr', N'Černý', N'cerny@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'teacher'),
+(N'Martina', N'Veselá', N'vesela@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'teacher'),
 (N'Petra', N'Svobodová', N'svobodova@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student'),
 (N'Lukáš', N'Dvořák', N'dvorak@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student'),
-(N'Tereza', N'Horáková', N'horakova@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student');
+(N'Tereza', N'Horáková', N'horakova@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student'),
+(N'Jakub', N'Kučera', N'kucera@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student'),
+(N'Karolína', N'Procházková', N'prochazkova@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student'),
+(N'Matěj', N'Marek', N'marek@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student'),
+(N'Natálie', N'Pospíšilová', N'pospisilova@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student'),
+(N'Vojtěch', N'Hájek', N'hajek@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student'),
+(N'Adéla', N'Jelínková', N'jelinkova@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student'),
+(N'Ondřej', N'Růžička', N'ruzicka@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student'),
+(N'Barbora', N'Benešová', N'benesova@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student'),
+(N'Filip', N'Fiala', N'fiala@studyflow.cz', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'student');
 
 -- 2. Kurzy
-INSERT INTO SF_Courses (titulek, popis, pristupovy_kod, teacher_id) VALUES
-(N'Webové technologie', N'Základy HTML, CSS, JavaScriptu a komunikace přes REST API.', 'WEB247K', 1),
-(N'Relační databáze a SQL', N'Návrh datových modelů, normalizace a dotazovací jazyk T-SQL.', 'SQL893M', 1),
-(N'Angličtina pro IT', N'Odborná slovní zásoba z oblasti vývoje softwaru a sítí.', 'ENG452P', 2);
+INSERT INTO SF_Courses (Titulek, Popis, Pristupovy_kod, teacher_id) VALUES
+(N'Webové technologie', N'Základy HTML5, CSS3, JavaScriptu a komunikace přes REST API.', 'WEB247K', 1),
+(N'Relační databáze a SQL', N'Návrh datových modelů, normalizace a dotazovací jazyk T-SQL.', 'SQX893M', 1),
+(N'Angličtina pro IT', N'Odborná slovní zásoba z oblasti vývoje softwaru a sítí.', 'ENG452P', 2),
+(N'Počítačové sítě', N'Architektura sítí, model ISO/OSI, IPv4/IPv6 a směrování.', 'NET738R', 3),
+(N'Programování v JavaScriptu', N'Moderní ES6+, asynchronní operace a tvorba backendu v Node.js.', 'JVS629T', 1),
+(N'Základy jazyka Python', N'Syntaxe jazyka Python, datové struktury a základy skriptování.', 'PYT945W', 4),
+(N'Diskrétní matematika', N'Výroková logika, teorie množin, relace a základy grafů.', 'MAT384Z', 3),
+(N'Operační systémy', N'Správa procesů, paměti, souborové systémy a práce v Linuxu.', 'SYS567B', 3),
+(N'Kybernetická bezpečnost', N'Ochrana webových aplikací, šifrování a bezpečná autentizace.', 'SEC824D', 4),
+(N'Verzování v Gitu a GitHubu', N'Týmová spolupráce, větvení repozitářů a řešení konfliktů.', 'GTH496H', 2);
 
--- 3. Zápisy studentů do kurzů
+-- 3. Členství studentů v kurzech (21 záznamů)
 INSERT INTO SF_CourseMembers (course_id, user_id) VALUES
-(1, 3),
-(1, 4),
-(1, 5),
-(2, 3),
-(2, 4),
-(3, 5);
+(1, 5), (1, 6), (1, 7), (1, 8),
+(2, 5), (2, 6), (2, 9),
+(3, 7), (3, 10),
+(4, 8), (4, 11),
+(5, 5), (5, 12),
+(6, 9), (6, 13),
+(7, 10), (7, 14),
+(8, 11), (8, 15),
+(9, 12),
+(10, 16);
 
--- 4. Sady studijních kartiček
-INSERT INTO SF_FlashcardSets (course_id, titulek, popis) VALUES
+-- 4. Sady studijních kartiček (15 záznamů [ID 1–15])
+INSERT INTO SF_FlashcardSets (course_id, Titulek, Popis) VALUES
 (1, N'Základní pojmy HTTP a REST', N'Klíčové pojmy a stavové kódy pro komunikaci klienta se serverem.'),
 (1, N'Sémantické tagy v HTML5', N'Přehled moderních strukturálních značek pro tvorbu webu.'),
+(1, N'CSS Flexbox a Grid', N'Základní vlastnosti pro moderní responzivní rozvržení stránky.'),
 (2, N'Klíče a integritní omezení v SQL', N'Základní stavební prvky relačních tabulek.'),
-(3, N'Software Development Vocabulary', N'Základní anglické termíny pro vývojáře.');
+(2, N'Normalizace databází (1NF–3NF)', N'Pravidla pro odstranění redundance dat v relačním modelu.'),
+(3, N'Software Development Vocabulary', N'Základní anglické termíny pro vývojáře.'),
+(3, N'Networking & Cloud Terms', N'Anglická terminologie pro počítačové sítě a cloudové služby.'),
+(4, N'Referenční model ISO/OSI', N'Rozdělení síťové komunikace do sedmi logických vrstev.'),
+(4, N'Síťové protokoly TCP/IP', N'Základní protokoly aplikační a transportní vrstvy.'),
+(5, N'Asynchronní JavaScript', N'Práce s přísliby (Promises) a klíčovými slovy async/await.'),
+(6, N'Datové struktury v Pythonu', N'Vestavěné kolekce a jejich základní vlastnosti.'),
+(7, N'Logické spojky a pravdivostní tabulky', N'Základní operace výrokové logiky.'),
+(8, N'Správa procesů a paměti', N'Klíčové mechanismy jádra operačního systému.'),
+(9, N'Základy kryptografie a hashování', N'Rozdíl mezi šifrováním a jednosměrným otiskem dat.'),
+(10, N'Základní příkazy systému Git', N'Nejčastější příkazy pro správu lokálního a vzdáleného repozitáře.');
 
--- 5. Jednotlivé kartičky
-INSERT INTO SF_Flashcards (set_id, pojem, definice) VALUES
+-- 5. Jednotlivé kartičky (30 záznamů - 2 ke každé sadě [ID 1–30])
+INSERT INTO SF_Flashcards (set_id, Pojem, Definice) VALUES
 (1, N'REST API', N'Architektonický styl pro návrh webových služeb využívající standardní HTTP metody.'),
 (1, N'Stavový kód 404', N'Odpověď serveru značící, že požadovaný zdroj nebyl nalezen.'),
-(1, N'Bezestavovost', N'Vlastnost protokolu, kdy si server nepamatuje předchozí požadavky klienta.'),
 (2, N'<header>', N'Úvodní část stránky nebo sekce obsahující nadpis či navigaci.'),
 (2, N'<article>', N'Samostatný, ucelený obsah, například článek nebo příspěvek.'),
-(2, N'<footer>', N'Zápatí stránky či sekce s informacemi o autorovi a odkazy.'),
-(3, N'PRIMARY KEY', N'Sloupec nebo skupina sloupců jednoznačně identifikující každý řádek v tabulce.'),
-(3, N'FOREIGN KEY', N'Cizí klíč propojující záznam s primárním klíčem v jiné tabulce.'),
-(3, N'3. normální forma (3NF)', N'Stav databáze, kdy jsou odstraněny duplicity a tranzitivní závislosti.'),
-(4, N'Deployment', N'Nasazení aplikace na produkční server dostupný uživatelům.'),
-(4, N'Repository', N'Úložiště zdrojového kódu projektu s historií změn.'),
-(4, N'Environment variable', N'Proměnná prostředí sloužící k bezpečnému uložení konfigurace a hesel.');
+(3, N'display: flex', N'Aktivuje jednorozměrný pružný kontejner pro zarovnání prvků v řádku nebo sloupci.'),
+(3, N'grid-template-columns', N'Definuje počet a šířku sloupců v dvourozměrné mřížce CSS Grid.'),
+(4, N'PRIMARY KEY', N'Sloupec nebo skupina sloupců jednoznačně identifikující každý řádek v tabulce.'),
+(4, N'FOREIGN KEY', N'Cizí klíč propojující záznam s primárním klíčem v jiné tabulce.'),
+(5, N'1. normální forma (1NF)', N'Každý atribut v tabulce obsahuje pouze atomické (nedělitelné) hodnoty.'),
+(5, N'3. normální forma (3NF)', N'Tabulka je ve 2NF a neobsahuje žádné tranzitivní závislosti mezi neklíčovými atributy.'),
+(6, N'Deployment', N'Nasazení aplikace na produkční server dostupný uživatelům.'),
+(6, N'Repository', N'Úložiště zdrojového kódu projektu s kompletní historií změn.'),
+(7, N'Bandwidth', N'Maximální přenosová kapacita komunikačního kanálu za jednotku času.'),
+(7, N'Latency', N'Časové zpoždění mezi odesláním požadavku a přijetím první odpovědi.'),
+(8, N'Fyzická vrstva (L1)', N'Zajišťuje přenos jednotlivých bitů přes fyzické médium (kabel, optika, rádio).'),
+(8, N'Síťová vrstva (L3)', N'Stará se o logické adresování (IP adresy) a směrování paketů mezi sítěmi.'),
+(9, N'DHCP', N'Protokol pro automatické přidělování IP adres zařízením v síti.'),
+(9, N'DNS', N'Systém doménových jmen překládající čitelné domény na IP adresy.'),
+(10, N'Promise', N'Objekt reprezentující budoucí dokončení nebo selhání asynchronní operace.'),
+(10, N'async / await', N'Syntaktický cukr nad Promises umožňující psát asynchronní kód jako synchronní.'),
+(11, N'Seznam (list)', N'Měnitelná (mutable) uspořádaná kolekce prvků zapisovaná do hranatých závorek.'),
+(11, N'Slovník (dict)', N'Kolekce ukládající data ve formě unikátních dvojic klíč–hodnota.'),
+(12, N'Konjunkce', N'Logický součin (A), který je pravdivý pouze tehdy, jsou-li pravdivé oba výroky.'),
+(12, N'Implikace', N'Logická spojka „jestliže–pak“, která je nepravdivá jen při pravdivém předpokladu a nepravdivém závěru.'),
+(13, N'Proces vs. vlákno', N'Proces má vlastní adresní prostor, zatímco vlákna téhož procesu paměť sdílejí.'),
+(13, N'Stránkování paměti', N'Technika správy virtuální paměti rozdělující ji na bloky pevné velikosti (stránky).'),
+(14, N'Symetrické šifrování', N'Šifrování i dešifrování probíhá pomocí stejného tajného klíče (např. AES).'),
+(14, N'Kryptografický hash', N'Jednosměrná matematická funkce převádějící vstupní data na otisk pevné délky (např. SHA-256).'),
+(15, N'git commit', N'Uloží připravené změny ze staging area jako nový revizní bod v historii repozitáře.'),
+(15, N'git branch', N'Vytvoří nebo zobrazí samostatnou vývojovou větev oddělenou od hlavní linie kódu.');
 
--- 6. Kvízy
-INSERT INTO SF_Quizzes (course_id, titulek, casovy_limit_sekunda) VALUES
+-- 6. Kvízy (15 záznamů [ID 1–15])
+INSERT INTO SF_Quizzes (course_id, Titulek, Casovy_limit_sekundy) VALUES
 (1, N'Rychlý test: Protokol HTTP', 300),
+(1, N'HTML5 a CSS3 v praxi', 450),
 (2, N'Základy jazyka T-SQL', 600),
-(3, N'IT Terminology Check', NULL);
+(2, N'Spojování tabulek (JOIN)', 480),
+(3, N'IT Terminology Check', NULL),
+(3, N'Business & Agile English', 300),
+(4, N'IPv4 adresace a podsítě', 900),
+(4, N'Směrování a přepínání', 600),
+(5, N'Moderní JavaScript ES6+', 420),
+(5, N'Node.js a Express.js', 480),
+(6, N'Python pro začátečníky', 360),
+(7, N'Teorie množin a relací', 600),
+(8, N'Linux a příkazový řádek', 450),
+(9, N'Útoky na webové aplikace', 600),
+(10, N'Práce s větvemi v Gitu', NULL);
 
--- 7. Otázky ke kvízům
-INSERT INTO SF_QuizQuestions (quiz_id, otazka_text, moznost_a, moznost_b, moznost_c, moznost_d, spravna_odpoved) VALUES
+-- 7. Otázky ke kvízům (30 záznamů - 2 ke každému kvízu [ID 1–30])
+INSERT INTO SF_QuizQuestions (quiz_id, Otazka_text, Moznost_a, Moznost_b, Moznost_c, Moznost_d, Spravna_odpoved) VALUES
 (1, N'Která metoda protokolu HTTP slouží ke čtení dat ze serveru?', N'GET', N'POST', N'DELETE', N'PATCH', 'A'),
 (1, N'Jaký stavový kód vrací server při úspěšném zpracování požadavku?', N'400', N'200', N'401', N'500', 'B'),
-(1, N'V jakém formátu si REST API nejčastěji vyměňuje data s klientem?', N'CSV', N'XML', N'JSON', N'YAML', 'C'),
-(2, N'Jakým příkazem se v SQL vytváří nová tabulka?', N'INSERT TABLE', N'NEW TABLE', N'MAKE TABLE', N'CREATE TABLE', 'D'),
-(2, N'Jak se v relační databázi řeší vazba mnoho ku mnoha (M:N)?', N'Pomocí spojovací tabulky', N'Duplikováním sloupců', N'Použitím datového typu TEXT', N'Nelze ji vytvořit', 'A'),
-(2, N'Který datový typ v MS SQL zajistí správné uložení české diakritiky?', N'INT', N'NVARCHAR', N'BIT', N'FLOAT', 'B'),
-(3, N'Co v angličtině znamená pojem „Database query“?', N'Záloha databáze', N'Databázový dotaz', N'Šifrování tabulky', N'Smazání serveru', 'B'),
-(3, N'Jak se anglicky nazývá chyba v programovém kódu?', N'Feature', N'Branch', N'Bug', N'Commit', 'C');
+(2, N'Který HTML5 element je určen pro hlavní navigační odkazy webu?', N'<nav>', N'<aside>', N'<section>', N'<main>', 'A'),
+(2, N'Jakým znakem začíná v CSS selektor třídy (class)?', N'#', N'.', N'*', N'@', 'B'),
+(3, N'Jakým příkazem se v SQL vytváří nová tabulka?', N'INSERT TABLE', N'NEW TABLE', N'MAKE TABLE', N'CREATE TABLE', 'D'),
+(3, N'Který datový typ v MS SQL zajistí správné uložení české diakritiky?', N'INT', N'NVARCHAR', N'BIT', N'FLOAT', 'B'),
+(4, N'Který typ spojení vrátí pouze řádky, které mají shodu v obou tabulkách?', N'INNER JOIN', N'LEFT JOIN', N'FULL OUTER JOIN', N'CROSS JOIN', 'A'),
+(4, N'Co doplní LEFT JOIN do sloupců pravé tabulky, pokud nenajde odpovídající záznam?', N'0', N'Prázdný řetězec', N'NULL', N'Chybovou hlášku', 'C'),
+(5, N'Co v angličtině znamená pojem „Database query“?', N'Záloha databáze', N'Databázový dotaz', N'Šifrování tabulky', N'Smazání serveru', 'B'),
+(5, N'Jak se anglicky nazývá chyba v programovém kódu?', N'Feature', N'Branch', N'Bug', N'Commit', 'C'),
+(6, N'Jak se v metodice Scrum nazývá pravidelný časový úsek vývoje (obvykle 1–4 týdny)?', N'Sprint', N'Backlog', N'Release', N'Milestone', 'A'),
+(6, N'Kdo je v IT projektu „Stakeholder“?', N'Pouze hlavní programátor', N'Zainteresovaná osoba s vlivem či zájmem na projektu', N'Správce databázového serveru', N'Automatický testovací nástroj', 'B'),
+(7, N'Kolik bitů má standardní IPv4 adresa?', N'16 bitů', N'32 bitů', N'64 bitů', N'128 bitů', 'B'),
+(7, N'Kolik použitelných adres pro koncová zařízení nabízí podsíť s maskou /24?', N'256', N'255', N'254', N'128', 'C'),
+(8, N'Na které vrstvě modelu ISO/OSI pracuje klasický síťový přepínač (switch)?', N'Fyzické (L1)', N'Linkové (L2)', N'Síťové (L3)', N'Transportní (L4)', 'B'),
+(8, N'Jaké hlavní zařízení slouží k propojení dvou různých IP sítí?', N'Hub', N'Repeater', N'Router', N'Access Point', 'C'),
+(9, N'Které klíčové slovo v JS deklaruje proměnnou, jejíž referenci nelze znovu přiřadit?', N'var', N'let', N'const', N'static', 'C'),
+(9, N'Jaká metoda převede textový řetězec ve formátu JSON na JavaScriptový objekt?', N'JSON.stringify()', N'JSON.parse()', N'JSON.toObject()', N'JSON.decode()', 'B'),
+(10, N'Jakým příkazem nainstalujeme balíček uvedený v souboru package.json?', N'npm start', N'npm init', N'npm install', N'npm build', 'C'),
+(10, N'Jak se v Express.js nazývá funkce zachytávající a upravující požadavek před finální routou?', N'Controller', N'Middleware', N'Seeder', N'Template', 'B'),
+(11, N'Která vestavěná funkce vrátí počet prvků v seznamu v jazyce Python?', N'count()', N'size()', N'length()', N'len()', 'D'),
+(11, N'Který z následujících datových typů je v Pythonu neměnný (immutable)?', N'list', N'dict', N'set', N'tuple', 'D'),
+(12, N'Jak se nazývá množina obsahující prvky, které patří zároveň do množiny A i B?', N'Sjednocení', N'Průnik', N'Rozdíl', N'Doplněk', 'B'),
+(12, N'Kdy je binární relace R na množině M reflexivní?', N'Když pro každé x z M platí (x, x) patří do R', N'Když je prázdná', N'Když nemá žádné smyčky', N'Když je symetrická', 'A'),
+(13, N'Jaký příkaz v linuxovém terminálu vypíše obsah aktuálního adresáře?', N'cd', N'pwd', N'ls', N'mkdir', 'C'),
+(13, N'Který příkaz slouží v Linuxu ke změně přístupových práv k souboru?', N'chown', N'chmod', N'grep', N'sudo', 'B'),
+(14, N'Jaká je nejúčinnější obrana proti útoku SQL Injection?', N'Skrytí chybových hlášek', N'Použití parametrizovaných dotazů', N'Zákaz speciálních znaků na frontendu', N'Přejmenování tabulek', 'B'),
+(14, N'Co je podstatou útoku Cross-Site Scripting (XSS)?', N'Přetížení serveru velkým počtem požadavků', N'Vložení škodlivého JavaScriptu do stránky zobrazené jiným uživatelům', N'Odposlech nešifrované Wi-Fi sítě', N'Hádání hesel hrubou silou', 'B'),
+(15, N'Kterým příkazem sloučíme změny z jiné větve do aktuálně aktivní větve?', N'git clone', N'git fetch', N'git merge', N'git status', 'C'),
+(15, N'K čemu slouží soubor .gitignore v kořenu projektu?', N'Ukládá hesla k repozitáři', N'Určuje soubory a složky, které Git nemá sledovat', N'Zálohuje smazané commity', N'Definuje pravidla formátování kódu', 'B');
 
--- 8. Výsledky kvízů
-INSERT INTO SF_QuizResults (quiz_id, user_id, skore, maximalni_skore) VALUES
-(1, 3, 3, 3),
-(1, 4, 2, 3),
-(1, 5, 3, 3),
-(2, 3, 3, 3),
-(2, 4, 1, 3),
-(3, 5, 2, 2);
+-- 8. Výsledky kvízů (18 záznamů)
+INSERT INTO SF_QuizResults (quiz_id, user_id, Skore, Maximalni_skore) VALUES
+(1, 5, 2, 2),
+(1, 6, 1, 2),
+(2, 7, 2, 2),
+(2, 8, 2, 2),
+(3, 5, 2, 2),
+(3, 6, 1, 2),
+(4, 9, 2, 2),
+(5, 7, 2, 2),
+(6, 10, 1, 2),
+(7, 8, 2, 2),
+(8, 11, 1, 2),
+(9, 5, 2, 2),
+(10, 12, 2, 2),
+(11, 9, 1, 2),
+(12, 10, 2, 2),
+(13, 11, 2, 2),
+(14, 12, 1, 2),
+(15, 16, 2, 2);
