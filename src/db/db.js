@@ -1,5 +1,10 @@
 const sql = require('mssql');
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+
+if (!process.env.DB_SERVER) {
+  console.error('CHYBA: Proměnná DB_SERVER nebyla načtena. Zkontroluj umístění a obsah souboru .env');
+}
 
 const dbConfig = {
   user: process.env.DB_USER,
@@ -8,19 +13,19 @@ const dbConfig = {
   database: process.env.DB_DATABASE,
   options: {
     encrypt: true,
-    trustServerCertificate: true // Nutné pro školní servery bez komerčního SSL certifikátu
+    trustServerCertificate: true
   }
 };
 
 const poolPromise = new sql.ConnectionPool(dbConfig)
   .connect()
   .then(pool => {
-    console.log('Připojeno k MS SQL databázi:', process.env.DB_DATABASE);
+    console.log('Připojeno k databázi:', process.env.DB_DATABASE);
     return pool;
   })
   .catch(err => {
-    console.error('Chyba připojení k databázi:', err.message);
-    throw err;
+    console.error('Chyba připojení k DB:', err.message);
+    return null;
   });
 
 module.exports = { sql, poolPromise };
