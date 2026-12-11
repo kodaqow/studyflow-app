@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
-const { poolPromise } = require('./db/db');
+const { getPool } = require('./db/db.js');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,7 +28,7 @@ app.get('/api/status', (req, res) => {
 
 app.get('/api/courses', async (req, res) => {
   try {
-    const pool = await poolPromise;
+    const pool = await getPool();
     const result = await pool.request()
       .query('SELECT id, titulek, popis, pristupovy_kod FROM SF_Courses');
     res.json(result.recordset);

@@ -17,15 +17,21 @@ const dbConfig = {
   }
 };
 
-const poolPromise = new sql.ConnectionPool(dbConfig)
-  .connect()
-  .then(pool => {
-    console.log('Připojeno k databázi:', process.env.DB_DATABASE);
-    return pool;
-  })
-  .catch(err => {
-    console.error('Chyba připojení k DB:', err.message);
-    return null;
-  });
+let poolPromise = null;
+
+async function getPool() {
+  if (!process.env.DB_SERVER) {
+    throw new Error('Chybí proměnná DB_SERVER v nastavení Vercelu.');
+  }
+  if (!poolPromise) {
+    poolPromise = new sql.ConnectionPool(dbConfig)
+      .connect()
+      .catch(err => {
+        poolPromise = null;
+        throw err;
+      });
+  }
+  return poolPromise;
+}
 
 module.exports = { sql, poolPromise };

@@ -1,19 +1,19 @@
-# Závislosti
+# Zavislosti
 node_modules/
 
-# Citlivé údaje a proměnné prostředí
+# Citlive udaje a promenne prostredi
 # .env
 .env.local
 .env.*.local
 
-# Logy a dočasné soubory
+# Logy a docasne
 npm-debug.log*
 *.log
 
-# Systémové a editorové soubory
+# Systemove a editorove soubory
 .DS_Store
 Thumbs.db
 .vscode/
 
-# Lokální soubory Vercelu
+# Lokalni soubory Vercelu
 .vercel/
