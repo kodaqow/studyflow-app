@@ -2,17 +2,9 @@
 node_modules/
 
 # Citlive udaje a promenne prostredi
-# .env
-.env.local
-.env.*.local
-
-# Logy a docasne
-npm-debug.log*
-*.log
+.env
 
 # Systemove a editorove soubory
-.DS_Store
-Thumbs.db
 .vscode/
 
 # Lokalni soubory Vercelu
