@@ -1,6 +1,4 @@
 const sql = require('mssql');
-const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 if (!process.env.DB_SERVER) {
   console.error('CHYBA: Proměnná DB_SERVER nebyla načtena. Zkontroluj umístění a obsah souboru .env');
@@ -21,7 +19,7 @@ let poolPromise = null;
 
 async function getPool() {
   if (!process.env.DB_SERVER) {
-    throw new Error('Chybí proměnná DB_SERVER v nastavení Vercelu.');
+    throw new Error('Chybí proměnná DB_SERVER v nastavení prostředí.');
   }
   if (!poolPromise) {
     poolPromise = new sql.ConnectionPool(dbConfig)
@@ -34,4 +32,4 @@ async function getPool() {
   return poolPromise;
 }
 
-module.exports = { sql, poolPromise };
+module.exports = { sql, getPool };

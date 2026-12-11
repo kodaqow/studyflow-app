@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
-const { getPool } = require('./db/db.js');
+const { getPool } = require('./db/db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
