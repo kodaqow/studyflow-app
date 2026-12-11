@@ -12,7 +12,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
 
-// HTML stránky
+// HTML stranky
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '../public/html/landing-page.html'));
 });
@@ -37,24 +37,24 @@ app.get('/api/courses', async (req, res) => {
   }
 });
 
-// Budoucí API routy:
+// Budouci API routy:
 // const authRoutes = require('./routes/auth');
 // const courseRoutes = require('./routes/courses');
 // app.use('/api/auth', authRoutes);
 // app.use('/api/courses', courseRoutes);
 
-// Ošetření neexistujících API endpointů (musí být až POD všemi /api routami)
+// Osetreni neexistujicich API endpointu
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Endpoint neexistuje.' });
 });
 
-// Globální ošetření chyb
+// Globalni osetreni chyb
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ error: 'Interní chyba serveru.' });
 });
 
-// Spuštění serveru
+// Spusteni serveru
 if (require.main === module) {
   app.listen(PORT, () => {
     const env = process.env.NODE_ENV || 'development';
