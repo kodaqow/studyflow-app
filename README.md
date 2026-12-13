@@ -96,6 +96,7 @@ studyflow-app/
 ├── package.json                   # Závislosti a spouštěcí skripty
 ├── vercel.json                    # Konfigurace směrování pro Vercel
 └── README.md                      # Úvodní dokumentace repozitáře
+```
 
 ---
 
@@ -127,7 +128,7 @@ Pro spuštění projektu na vlastním počítači je potřeba mít nainstalovan�
 
 1. **Naklonování repozitáře**
    ```bash
-   git clone [https://github.com/kodaqow/studyflow-app.git](https://github.com/kodaqow/studyflow-app.git)
+   git clone https://github.com/kodaqow/studyflow-app.git
    cd studyflow-app
    ```
 
