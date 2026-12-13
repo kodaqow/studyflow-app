@@ -1,28 +1,40 @@
 # StudyFlow
 
-**StudyFlow** je responzivní webová aplikace pro podporu výuky a efektivního samostudia, vytvořená jako ročníkový projekt. Cílem aplikace je sjednotit studijní materiály a interaktivní nástroje pro procvičování učiva na jedno místo.
+**StudyFlow** je full-stack webová platforma pro podporu výuky a efektivního samostudia. Propojuje učitele a studenty v přehledných kurzech, kde lze látku procvičovat pomocí studijních kartiček, ověřovat znalosti v časovaných kvízech a řídit soustředění vestavěným Pomodoro časovačem.
 
-**Živá ukázka aplikace:** [https://studyflow-edu-app.vercel.app](https://studyflow-edu-app.vercel.app)  
-**Stav serveru (API):** [https://studyflow-edu-app.vercel.app/api/status](https://studyflow-edu-app.vercel.app/api/status)
+* **Živá ukázka aplikace:** [https://studyflow-edu-app.vercel.app](https://studyflow-edu-app.vercel.app)
+* **Kontrola stavu API:** [https://studyflow-edu-app.vercel.app/api/status](https://studyflow-edu-app.vercel.app/api/status)
+
+---
+
+## O projektu
+
+Aplikace vzniká jako maturitní / ročníkový projekt s důrazem na čistou vrstvenou architekturu backendu, relační databázový návrh a sémantický frontend bez těžkých klientských frameworků. Učitelé mohou během několika vteřin založit kurz, sdílet se studenty vygenerovaný 7znakový přístupový kód a naplnit kurz vlastními sadami kartiček či kvízy.
 
 ---
 
 ## Hlavní funkce
 
-Aplikace rozlišuje dvě uživatelské role s odlišnými oprávněními:
+### Pro učitele (role `teacher`)
+* **Správa kurzů:** Zakládání nových kurzů s automatickým generováním unikátního 7znakového přístupového kódu (bez vizuálně zaměnitelných znaků `0/O` a `1/I`).
+* **Tvorba studijních kartiček:** Vytváření tematických sad pojmů a definic s atomickým ukládáním do databáze.
+* **Tvorba kvízů:** Sestavování testů s otázkami se čtyřmi možnostmi (A–D) a volitelným časovým limitem v sekundách.
 
-* **Lektor:** Zakládá kurzy, generuje unikátní přístupové kódy pro studenty, nahrává studijní podklady a vytváří sady kartiček či kvízové otázky.
-* **Žák:** Připojuje se do kurzů pomocí kódu od lektora, prohlíží si materiály, procvičuje pojmy na otáčecích kartičkách a ověřuje své znalosti v kvízech.
-* **Časovač Pomodoro:** Vestavěný nástroj přímo v rozhraní aplikace pro rozdělení studia do soustředěných časových bloků (25 minut práce / 5 minut pauza).
+### Pro studenty (role `student`)
+* **Zápis do kurzů:** Rychlé připojení ke kurzu zadáním přístupového kódu od učitele.
+* **Procvičování kartiček:** Interaktivní prohlížeč sad s postupným odkrýváním definic.
+* **Časované kvízy a historie skóre:** Vyplňování testů s živým odpočtem času, automatickým odevzdáním po vypršení limitu a přehledem všech dosažených výsledků.
+* **Pomodoro časovač:** Samostatná studijní podstránka s cykly soustředění (25 minut práce / 5 minut pauza) a počítadlem dokončených bloků.
 
 ---
 
 ## Použité technologie
 
-* **Frontend:** HTML5, CSS3 (vlastní proměnné a responzivní layout), Vanilla JavaScript
-* **Backend:** Node.js, Express.js (REST API)
-* **Databáze:** Relační SQL databáze
-* **Autentizace a bezpečnost:** JSON Web Tokens (JWT), hashování hesel pomocí `bcryptjs`, správa konfigurace přes `dotenv`
+* **Frontend:** Sémantické HTML5, CSS3 (modulární rozdělení 1:1 podle stránek), Vanilla JavaScript (ES6+, `fetch` API, `localStorage`)
+* **Backend:** Node.js, Express.js (vrstvená architektura `routes` → `controllers` → `utils`)
+* **Databáze:** Microsoft SQL Server (knihovna `mssql`, connection pooling, databázové transakce)
+* **Zabezpečení:** Autentizace pomocí JSON Web Tokens (`jsonwebtoken`), hashování hesel (`bcryptjs`), řízení přístupu podle rolí (RBAC middleware), správa konfigurace přes `dotenv`
+* **Hosting:** Vercel (serverless nasazení Express API i statických souborů)
 
 ---
 
@@ -30,42 +42,88 @@ Aplikace rozlišuje dvě uživatelské role s odlišnými oprávněními:
 
 ```text
 studyflow-app/
-├── database/              # SQL skripty a návrh databáze
-├── docs/                  # Dokumentace a podklady k práci
-├── node_modules/          # Lokální závislosti (ignorováno v Gitu)
-├── public/                # Klientská část aplikace (frontend)
-│   ├── assets/            # Obrázky, ikony a statické soubory
-│   ├── css/
+├── database/                      # SQL skripty pro vytvoření tabulek (SF_*) a testovacích dat
+├── docs/                          # Technická dokumentace a podklady k projektu
+├── public/                        # Klientská část aplikace (frontend)
+│   ├── css/                       # Styly (sdílený base.css + 1:1 styly pro jednotlivé stránky)
+│   │   ├── auth.css
 │   │   ├── base.css
-│   │   └── landing-page.css
-│   ├── html/
-│   │   └── landing-page.html
-│   ├── js/
-│   │   └── landing-page.js
-│   ├── lecturer/          # Stránky a rozhraní pro lektora
-│   └── student/           # Stránky a rozhraní pro žáka
-├── src/                   # Serverová část aplikace (backend)
-│   ├── controllers/       # Aplikační logika endpointů
-│   ├── db/                # Připojení k SQL databázi
-│   ├── middleware/
-│   │   ├── auth.js        # Ověření JWT tokenu
-│   │   └── roles.js       # Kontrola uživatelské role
-│   ├── routes/            # Definice API tras (rout)
-│   ├── utils/             # Pomocné funkce
-│   └── server.js          # Vstupní bod Express serveru
-├── .env                   # Citlivé proměnné prostředí (ignorováno v Gitu)
-├── .env.example           # Šablona proměnných prostředí
-├── .gitignore             # Soubory a složky vyloučené z Gitu
-├── package-lock.json      # Přesné verze nainstalovaných balíčků
-├── package.json           # Konfigurace projektu a skripty
-└── README.md              # Úvodní dokumentace repozitáře
-```
+│   │   ├── landing-page.css
+│   │   ├── lecturer-course.css
+│   │   ├── lecturer-dashboard.css
+│   │   ├── student-course.css
+│   │   ├── student-dashboard.css
+│   │   └── student-pomodoro.css
+│   ├── html/                      # Veřejné stránky
+│   │   ├── auth.html              # Přihlášení a registrace
+│   │   └── landing-page.html      # Úvodní stránka s přehledem dostupných kurzů
+│   ├── js/                        # Klientská aplikační logika
+│   │   ├── api.js                 # Sdílený HTTP klient, správa JWT relace a přesměrování rolí
+│   │   ├── auth.js
+│   │   ├── landing-page.js
+│   │   ├── lecturer-course.js
+│   │   ├── lecturer-dashboard.js
+│   │   ├── student-course.js
+│   │   ├── student-dashboard.js
+│   │   └── student-pomodoro.js
+│   ├── lecturer/                  # Rozhraní pro učitele
+│   │   ├── lecturer-course.html
+│   │   └── lecturer-dashboard.html
+│   └── student/                   # Rozhraní pro studenta
+│       ├── student-course.html
+│       ├── student-dashboard.html
+│       └── student-pomodoro.html
+├── src/                           # Serverová část aplikace (backend)
+│   ├── controllers/               # Aplikační logika, validace a SQL dotazy
+│   │   ├── authController.js
+│   │   ├── courseController.js
+│   │   └── studyController.js
+│   ├── db/                        # Správa připojení k MS SQL Serveru
+│   │   └── db.js
+│   ├── middleware/                # Ověřování tokenů a uživatelských oprávnění
+│   │   └── authMiddleware.js
+│   ├── routes/                    # Definice REST API tras
+│   │   ├── auth.js
+│   │   ├── courses.js
+│   │   └── study.js
+│   ├── utils/                     # Pomocné moduly (validátory, generátor kódů, JWT)
+│   │   ├── codeGenerator.js
+│   │   ├── token.js
+│   │   └── validators.js
+│   └── server.js                  # Vstupní bod Express serveru
+├── .env.example                   # Šablona proměnných prostředí
+├── .gitignore                     # Soubory vyloučené ze správy verzí
+├── package.json                   # Závislosti a spouštěcí skripty
+├── vercel.json                    # Konfigurace směrování pro Vercel
+└── README.md                      # Úvodní dokumentace repozitáře
+
+---
+
+## Přehled REST API
+
+| Metoda | Endpoint | Přístup | Popis |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/status` | Veřejný | Kontrola běhu serveru a spojení s databází |
+| `POST` | `/api/auth/register` | Veřejný | Registrace nového uživatele (`student` nebo `teacher`) |
+| `POST` | `/api/auth/login` | Veřejný | Přihlášení uživatele a vydání JWT tokenu |
+| `GET` | `/api/auth/me` | Přihlášený | Vrátí profil aktuálně přihlášeného uživatele |
+| `GET` | `/api/courses` | Veřejný | Seznam všech dostupných kurzů |
+| `GET` | `/api/courses/my` | Přihlášený | Kurzy vytvořené učitelem nebo zapsané studentem |
+| `GET` | `/api/courses/:id` | Veřejný | Detail kurzu včetně přehledu sad kartiček a kvízů |
+| `POST` | `/api/courses` | Učitel | Vytvoření nového kurzu a vygenerování přístupového kódu |
+| `POST` | `/api/courses/join` | Přihlášený | Zápis studenta do kurzu pomocí přístupového kódu |
+| `GET` | `/api/flashcard-sets/:id` | Veřejný | Načtení sady kartiček včetně všech pojmů a definic |
+| `POST` | `/api/courses/:courseId/flashcard-sets` | Učitel | Vytvoření nové sady kartiček (transakční zápis) |
+| `GET` | `/api/quizzes/:id` | Veřejný | Načtení kvízu včetně všech otázek a možností |
+| `POST` | `/api/courses/:courseId/quizzes` | Učitel | Vytvoření nového kvízu s otázkami (transakční zápis) |
+| `POST` | `/api/quizzes/:id/results` | Přihlášený | Uložení výsledku vyplněného kvízu |
+| `GET` | `/api/my-results` | Přihlášený | Historie výsledků kvízů přihlášeného uživatele |
 
 ---
 
 ## Lokální spuštění
 
-Pro spuštění projektu na vlastním počítači je potřeba mít nainstalovaný **Node.js** (doporučená LTS verze).
+Pro spuštění projektu na vlastním počítači je potřeba mít nainstalovaný **Node.js** (doporučená LTS verze 18+) a přístup k instanci **Microsoft SQL Serveru**.
 
 1. **Naklonování repozitáře**
    ```bash
@@ -78,20 +136,44 @@ Pro spuštění projektu na vlastním počítači je potřeba mít nainstalovan�
    npm install
    ```
 
-3. **Nastavení proměnných prostředí**
-   Zkopíruj soubor `.env.example`, přejmenuj ho na `.env` a doplň vlastní tajný klíč pro podpis JWT tokenů:
+3. **Příprava databáze**
+   V SQL klientovi (např. SSMS nebo Azure Data Studio) spusť skripty ze složky `database/`, které vytvoří tabulky s předponou `SF_` a volitelně vloží ukázková data.
+
+4. **Nastavení proměnných prostředí**
+   Zkopíruj šablonu `.env.example` do nového souboru `.env` a vyplň přihlašovací údaje k databázi a tajný klíč pro podepisování JWT tokenů:
    ```bash
    cp .env.example .env
    ```
 
-4. **Spuštění serveru**
-   * **Vývojový režim** (automatický restart při úpravě kódu přes `nodemon`):
-```bash
-npm run dev
-```
-   * **Produkční spuštění:**
-```bash
-npm start
-```
+   Příklad obsahu souboru `.env`:
+   ```env
+   DB_SERVER=adresa_tveho_sql_serveru
+   DB_DATABASE=nazev_databaze
+   DB_USER=uzivatelske_jmeno
+   DB_PASSWORD=heslo_k_databazi
+   JWT_SECRET=dlouhy_nahodny_tajny_retezec
+   ```
 
-Aplikace po spuštění běží na adrese `http://localhost:3000`.
+   *(Tip: Bezpečný 128znakový klíč pro `JWT_SECRET` si můžeš vygenerovat přímo v terminálu příkazem `node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"`.)*
+
+5. **Spuštění serveru**
+   * **Vývojový režim** (automatický restart při úpravě souborů přes `nodemon`):
+     ```bash
+     npm run dev
+     ```
+   * **Produkční spuštění:**
+     ```bash
+     npm start
+     ```
+
+Po spuštění otevři v prohlížeči adresu **`http://localhost:3000`**.
+
+---
+
+## Stav vývoje
+
+* [x] Návrh relační databáze v MS SQL Serveru (`SF_*` schéma)
+* [x] Kompletní REST API včetně JWT autentizace, RBAC oprávnění a databázových transakcí
+* [x] Sémantická HTML5 kostra a klientská logika pro role učitele i studenta
+* [ ] Vizuální stylování aplikace (CSS3)
+* [ ] Kompletní technická dokumentace projektu ve složce `docs/`
