@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const courseId = params.get('id');
 
   if (!courseId) {
-    window.location.href = '/student/dashboard.html';
+    window.location.href = '/student/student-dashboard.html';
     return;
   }
 

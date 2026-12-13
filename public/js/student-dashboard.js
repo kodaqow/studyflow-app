@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         teacher.textContent = ` — Učitel: ${course.ucitel} `;
 
         const link = document.createElement('a');
-        link.href = `/student/course.html?id=${course.id}`;
+        link.href = `/student/student-course.html?id=${course.id}`;
         link.textContent = 'Otevřít kurz';
 
         item.append(title, teacher, link);

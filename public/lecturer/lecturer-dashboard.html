@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow | Učitelský přehled</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/lecturer-dashboard.css">
+</head>
+<body>
+  <header>
+    <a href="/lecturer/lecturer-dashboard.html">StudyFlow</a>
+    <div>
+      <span id="user-info"></span>
+      <button type="button" id="logout-btn">Odhlásit se</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Učitelský přehled</h1>
+
+    <!-- Vytvoření nového kurzu -->
+    <section aria-labelledby="create-course-heading">
+      <h2 id="create-course-heading">Vytvořit nový kurz</h2>
+      <form id="create-course-form">
+        <div>
+          <label for="course-title">Název kurzu</label>
+          <input type="text" id="course-title" required minlength="3" maxlength="100" placeholder="Např. Počítačové sítě">
+        </div>
+        <div>
+          <label for="course-desc">Popis kurzu (volitelné)</label>
+          <textarea id="course-desc" rows="3" maxlength="500" placeholder="Stručný popis obsahu kurzu..."></textarea>
+        </div>
+        <button type="submit">Vytvořit kurz</button>
+      </form>
+      <p id="create-course-message" role="status"></p>
+    </section>
+
+    <hr>
+
+    <!-- Seznam mých kurzů -->
+    <section aria-labelledby="my-courses-heading">
+      <h2 id="my-courses-heading">Moje kurzy</h2>
+      <div id="lecturer-courses-list">Načítám kurzy...</div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/lecturer-dashboard.js"></script>
+</body>
+</html>

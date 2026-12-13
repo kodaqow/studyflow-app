@@ -31,9 +31,9 @@ function redirectByRole(user) {
     return;
   }
   if (user.role === 'teacher') {
-    window.location.href = '/lecturer/dashboard.html';
+    window.location.href = '/lecturer/lecturer-dashboard.html';
   } else {
-    window.location.href = '/student/dashboard.html';
+    window.location.href = '/student/student-dashboard.html';
   }
 }
 

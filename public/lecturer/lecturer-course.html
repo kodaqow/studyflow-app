@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow | Správa kurzu</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/lecturer-course.css">
+</head>
+<body>
+  <header>
+    <a href="/lecturer/lecturer-dashboard.html">← Zpět na přehled kurzů</a>
+    <div>
+      <span id="user-info"></span>
+      <button type="button" id="logout-btn">Odhlásit se</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h1 id="course-title">Načítám kurz...</h1>
+      <p><strong>Přístupový kód:</strong> <span id="course-code"></span></p>
+      <p id="course-desc"></p>
+    </section>
+
+    <hr>
+
+    <!-- Přehled existujícího obsahu -->
+    <section>
+      <h2>Existující sady kartiček</h2>
+      <div id="existing-sets"></div>
+
+      <h2>Existující kvízy</h2>
+      <div id="existing-quizzes"></div>
+    </section>
+
+    <hr>
+
+    <!-- Formulář pro novou sadu kartiček -->
+    <section aria-labelledby="new-set-heading">
+      <h2 id="new-set-heading">Přidat novou sadu kartiček</h2>
+      <form id="create-set-form">
+        <div>
+          <label for="set-title">Název sady</label>
+          <input type="text" id="set-title" required minlength="2" maxlength="100">
+        </div>
+        <div>
+          <label for="set-desc">Popis sady (volitelné)</label>
+          <input type="text" id="set-desc" maxlength="300">
+        </div>
+
+        <div id="cards-builder"></div>
+
+        <button type="button" id="add-card-row-btn">+ Přidat další kartičku</button>
+        <button type="submit">Uložit sadu kartiček</button>
+      </form>
+      <p id="set-message" role="status"></p>
+    </section>
+
+    <hr>
+
+    <!-- Formulář pro nový kvíz -->
+    <section aria-labelledby="new-quiz-heading">
+      <h2 id="new-quiz-heading">Přidat nový kvíz</h2>
+      <form id="create-quiz-form">
+        <div>
+          <label for="quiz-title">Název kvízu</label>
+          <input type="text" id="quiz-title" required minlength="2" maxlength="100">
+        </div>
+        <div>
+          <label for="quiz-limit">Časový limit v sekundách (volitelné)</label>
+          <input type="number" id="quiz-limit" min="10" max="32767" placeholder="Např. 300">
+        </div>
+
+        <div id="questions-builder"></div>
+
+        <button type="button" id="add-question-row-btn">+ Přidat další otázku</button>
+        <button type="submit">Uložit kvíz</button>
+      </form>
+      <p id="quiz-message" role="status"></p>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/lecturer-course.js"></script>
+</body>
+</html>
