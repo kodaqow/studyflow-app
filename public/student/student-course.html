@@ -10,6 +10,9 @@
 <body>
   <header>
     <a href="/student/student-dashboard.html">← Zpět na přehled kurzů</a>
+    <nav>
+      <a href="/student/student-pomodoro.html" target="_blank" rel="noopener">Pomodoro časovač</a>
+    </nav>
     <div>
       <span id="user-info"></span>
       <button type="button" id="logout-btn">Odhlásit se</button>
@@ -31,7 +34,7 @@
       <div id="flashcard-sets-list"></div>
     </section>
 
-    <!-- Interaktivní přehrávač kartiček (zobrazí se po výběru sady) -->
+    <!-- Interaktivní přehrávač kartiček -->
     <section id="flashcard-player" hidden>
       <h3 id="player-set-title"></h3>
       <p id="player-progress"></p>
@@ -55,9 +58,10 @@
       <div id="quizzes-list"></div>
     </section>
 
-    <!-- Interaktivní formulář kvízu (zobrazí se po spuštění kvízu) -->
+    <!-- Interaktivní formulář kvízu -->
     <section id="quiz-player" hidden>
       <h3 id="quiz-player-title"></h3>
+      <p id="quiz-timer" hidden></p>
       <form id="quiz-form">
         <div id="quiz-questions-container"></div>
         <button type="submit">Odeslat a vyhodnotit kvíz</button>

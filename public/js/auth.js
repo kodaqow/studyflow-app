@@ -28,8 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.classList.add('active');
 
       const target = tab.dataset.tab;
-      loginForm.classList.toggle('hidden', target !== 'login');
-      registerForm.classList.toggle('hidden', target !== 'register');
+      loginForm.hidden = target !== 'login';
+      registerForm.hidden = target !== 'register';
     });
   });
 

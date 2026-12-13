@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudyFlow | Chytrá platforma pro studium a výuku</title>
+    <title>StudyFlow | Studijní platforma</title>
     <link rel="stylesheet" href="/css/base.css">
     <link rel="stylesheet" href="/css/landing-page.css">
     <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
@@ -11,23 +11,47 @@
     <link rel="" href=""> <!-- font -->
 </head>
 <body>
-    <header>
-        <nav>
-            <ul>
+  <header>
+    <a href="/">StudyFlow</a>
+    <nav id="landing-nav">
+      <a href="/html/auth.html">Přihlásit se</a>
+      <a href="/html/auth.html">Registrace</a>
+    </nav>
+  </header>
 
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section></section>
-        <section></section>
-        <section></section>
-        <section></section>
-        <section></section>
-    </main>
-    <footer>
+  <main>
+    <section aria-labelledby="hero-heading">
+      <h1 id="hero-heading">StudyFlow — studijní kartičky a kvízy na jednom místě</h1>
+      <p>Připoj se ke kurzům svých učitelů pomocí přístupového kódu, procvičuj pojmy a sleduj své výsledky v testech.</p>
+      <div id="hero-actions">
+        <a href="/html/auth.html">Začít studovat</a>
+      </div>
+    </section>
 
-    </footer>
-    <script src="/js/landing-page.js"></script>
+    <hr>
+
+    <section aria-labelledby="features-heading">
+      <h2 id="features-heading">Co aplikace umí</h2>
+      <ul>
+        <li><strong>Kurzy s přístupovým kódem:</strong> Učitel založí kurz a sdílí studentům vygenerovaný 7znakový kód.</li>
+        <li><strong>Studijní kartičky:</strong> Sady pojmů a definic pro rychlé opakování látky.</li>
+        <li><strong>Interaktivní kvízy:</strong> Testy s okamžitým vyhodnocením a ukládáním historie skóre.</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="public-courses-heading">
+      <h2 id="public-courses-heading">Dostupné kurzy v systému</h2>
+      <div id="public-courses-list">Načítám nabídku kurzů...</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>StudyFlow © 2026</p>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/landing-page.js"></script>
 </body>
 </html>

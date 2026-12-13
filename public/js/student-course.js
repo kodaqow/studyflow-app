@@ -82,13 +82,85 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Elementy kvízu
   const quizPlayer = document.getElementById('quiz-player');
   const quizTitle = document.getElementById('quiz-player-title');
+  const quizTimerEl = document.getElementById('quiz-timer');
   const quizForm = document.getElementById('quiz-form');
   const quizQuestionsContainer = document.getElementById('quiz-questions-container');
   const quizResultBox = document.getElementById('quiz-result-box');
 
   let activeQuiz = null;
+  let quizTimerInterval = null;
+
+  function stopQuizTimer() {
+    if (quizTimerInterval !== null) {
+      clearInterval(quizTimerInterval);
+      quizTimerInterval = null;
+    }
+  }
+
+  function startQuizTimer(limitSeconds) {
+    stopQuizTimer();
+    if (!limitSeconds) {
+      quizTimerEl.hidden = true;
+      return;
+    }
+
+    let remaining = limitSeconds;
+    quizTimerEl.hidden = false;
+
+    const updateDisplay = () => {
+      const mins = Math.floor(remaining / 60);
+      const secs = remaining % 60;
+      quizTimerEl.textContent = `Zbývající čas: ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    };
+
+    updateDisplay();
+
+    quizTimerInterval = setInterval(() => {
+      remaining--;
+      updateDisplay();
+
+      if (remaining <= 0) {
+        stopQuizTimer();
+        submitQuiz(true);
+      }
+    }, 1000);
+  }
+
+  async function submitQuiz(isTimeout = false) {
+    if (!activeQuiz) return;
+    stopQuizTimer();
+
+    let score = 0;
+    const maxScore = activeQuiz.questions.length;
+
+    activeQuiz.questions.forEach(q => {
+      const selected = quizForm.querySelector(`input[name="question_${q.id}"]:checked`);
+      if (selected && selected.value === q.spravna_odpoved) {
+        score++;
+      }
+    });
+
+    const finishedQuizId = activeQuiz.id;
+    activeQuiz = null;
+
+    try {
+      await apiFetch(`/quizzes/${finishedQuizId}/results`, {
+        method: 'POST',
+        body: JSON.stringify({
+          skore: score,
+          maximalni_skore: maxScore
+        })
+      });
+      const prefix = isTimeout ? 'Čas vypršel! ' : 'Hotovo! ';
+      quizResultBox.textContent = `${prefix}Získal jsi ${score} z ${maxScore} bodů. Výsledek byl uložen do databáze.`;
+    } catch (err) {
+      quizResultBox.textContent = `Skóre: ${score}/${maxScore}, ale uložení selhalo: ${err.message}`;
+    }
+  }
 
   document.getElementById('close-quiz-btn').addEventListener('click', () => {
+    stopQuizTimer();
+    activeQuiz = null;
     quizPlayer.hidden = true;
   });
 
@@ -120,7 +192,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         options.forEach(opt => {
           const label = document.createElement('label');
-          label.style.display = 'block';
 
           const radio = document.createElement('input');
           radio.type = 'radio';
@@ -136,37 +207,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
 
       quizPlayer.hidden = false;
+      startQuizTimer(data.casovy_limit_sekundy);
     } catch (err) {
       alert(err.message);
     }
   }
 
-  quizForm.addEventListener('submit', async (e) => {
+  quizForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!activeQuiz) return;
-
-    let score = 0;
-    const maxScore = activeQuiz.questions.length;
-
-    activeQuiz.questions.forEach(q => {
-      const selected = quizForm.querySelector(`input[name="question_${q.id}"]:checked`);
-      if (selected && selected.value === q.spravna_odpoved) {
-        score++;
-      }
-    });
-
-    try {
-      await apiFetch(`/quizzes/${activeQuiz.id}/results`, {
-        method: 'POST',
-        body: JSON.stringify({
-          skore: score,
-          maximalni_skore: maxScore
-        })
-      });
-      quizResultBox.textContent = `Hotovo! Získal jsi ${score} z ${maxScore} bodů. Výsledek byl uložen do databáze.`;
-    } catch (err) {
-      quizResultBox.textContent = `Skóre: ${score}/${maxScore}, ale uložení selhalo: ${err.message}`;
-    }
+    submitQuiz(false);
   });
 
   // Načtení detailu kurzu
@@ -176,7 +225,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     teacherEl.textContent = `Učitel: ${course.ucitel}`;
     descEl.textContent = course.popis || '';
 
-    // Vykreslení sad kartiček
     if (course.flashcard_sets.length === 0) {
       setsListEl.textContent = 'V tomto kurzu zatím nejsou žádné sady kartiček.';
     } else {
@@ -194,7 +242,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       setsListEl.appendChild(ul);
     }
 
-    // Vykreslení kvízů
     if (course.quizzes.length === 0) {
       quizzesListEl.textContent = 'V tomto kurzu zatím nejsou žádné kvízy.';
     } else {

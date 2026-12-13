@@ -8,58 +8,58 @@
   <link rel="stylesheet" href="/css/auth.css">
 </head>
 <body>
-  <main class="auth-wrapper">
-    <section class="auth-card">
-      <a href="/" class="auth-brand">StudyFlow</a>
+  <header>
+    <a href="/">StudyFlow</a>
+  </header>
 
-      <div class="auth-tabs">
+  <main>
+    <section>
+      <div role="tablist">
         <button type="button" class="auth-tab active" data-tab="login">Přihlášení</button>
         <button type="button" class="auth-tab" data-tab="register">Registrace</button>
       </div>
 
-      <div id="auth-alert" class="auth-alert" role="alert"></div>
+      <p id="auth-alert" class="auth-alert" role="alert"></p>
 
       <!-- Přihlašovací formulář -->
       <form id="login-form">
-        <div class="form-group">
+        <div>
           <label for="login-email">E-mail</label>
           <input type="email" id="login-email" required placeholder="jan.novak@skola.cz">
         </div>
-        <div class="form-group">
+        <div>
           <label for="login-password">Heslo</label>
           <input type="password" id="login-password" required placeholder="••••••••">
         </div>
-        <button type="submit" class="btn-submit">Přihlásit se</button>
+        <button type="submit">Přihlásit se</button>
       </form>
 
       <!-- Registrační formulář -->
-      <form id="register-form" class="hidden">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="reg-jmeno">Jméno</label>
-            <input type="text" id="reg-jmeno" required maxlength="50" placeholder="Jan">
-          </div>
-          <div class="form-group">
-            <label for="reg-prijmeni">Příjmení</label>
-            <input type="text" id="reg-prijmeni" required maxlength="50" placeholder="Novák">
-          </div>
+      <form id="register-form" hidden>
+        <div>
+          <label for="reg-jmeno">Jméno</label>
+          <input type="text" id="reg-jmeno" required maxlength="50" placeholder="Jan">
         </div>
-        <div class="form-group">
+        <div>
+          <label for="reg-prijmeni">Příjmení</label>
+          <input type="text" id="reg-prijmeni" required maxlength="50" placeholder="Novák">
+        </div>
+        <div>
           <label for="reg-email">E-mail</label>
           <input type="email" id="reg-email" required maxlength="150" placeholder="jan.novak@skola.cz">
         </div>
-        <div class="form-group">
+        <div>
           <label for="reg-password">Heslo (min. 6 znaků)</label>
           <input type="password" id="reg-password" required minlength="6" placeholder="••••••••">
         </div>
-        <div class="form-group">
+        <div>
           <label for="reg-role">Jsem</label>
           <select id="reg-role">
             <option value="student">Student</option>
             <option value="teacher">Učitel</option>
           </select>
         </div>
-        <button type="submit" class="btn-submit">Vytvořit účet</button>
+        <button type="submit">Vytvořit účet</button>
       </form>
     </section>
   </main>

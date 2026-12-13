@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow | Pomodoro časovač</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/student-pomodoro.css">
+</head>
+<body>
+  <header>
+    <a href="/student/student-dashboard.html">← Zpět na přehled kurzů</a>
+    <div>
+      <span id="user-info"></span>
+      <button type="button" id="logout-btn">Odhlásit se</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Pomodoro časovač</h1>
+
+    <section aria-labelledby="pomodoro-mode">
+      <h2 id="pomodoro-mode">Soustředěné studium (25 min)</h2>
+      <p><strong id="pomodoro-display">25:00</strong></p>
+
+      <div>
+        <button type="button" id="pomodoro-start-btn">Start</button>
+        <button type="button" id="pomodoro-pause-btn">Pauza</button>
+        <button type="button" id="pomodoro-reset-btn">Reset</button>
+        <button type="button" id="pomodoro-switch-btn">Přepnout studium / pauza</button>
+      </div>
+
+      <p id="pomodoro-status" role="status"></p>
+      <p>Dokončené studijní bloky: <strong id="pomodoro-cycles">0</strong></p>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/student-pomodoro.js"></script>
+</body>
+</html>
