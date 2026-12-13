@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 
-// Vygeneruje čitelný 7znakový přístupový kód (bez matoucích znaků 0/O, 1/I)
+// Vygeneruje citelny 7znakovy pristupovy kod
 function generateAccessCode(length = 7) {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const bytes = crypto.randomBytes(length);

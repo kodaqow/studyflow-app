@@ -76,7 +76,7 @@ async function apiFetch(endpoint, options = {}) {
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    // Pokud vypršel token na chráněném endpointu, odhlásíme uživatele
+    // Pokud token vyprsel na chranenem endpointu, odhlaseme uzivatele
     if ((response.status === 401 || response.status === 403) && !endpoint.startsWith('/auth/login')) {
       clearSession();
       window.location.href = '/html/auth.html';

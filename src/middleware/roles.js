@@ -3,8 +3,8 @@ const ROLES = {
   STUDENT: 'student',
 };
 
-// Povolí přístup jen uživatelům s jednou z uvedených rolí.
-// Použití: router.post('/', verifyToken, requireRole(ROLES.LECTURER), controller)
+// Povoli pristup jen uzivatelum s jednou z uvedenych roli.
+// Pouziti: router.post('/', verifyToken, requireRole(ROLES.LECTURER), controller)
 function requireRole(...allowedRoles) {
   return (req, res, next) => {
     if (!req.user) {

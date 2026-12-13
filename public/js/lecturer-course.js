@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('add-card-row-btn').addEventListener('click', addCardRow);
   document.getElementById('add-question-row-btn').addEventListener('click', addQuestionRow);
 
-  // Výchozí 1 kartička a 1 otázka ve formulářích
+  // Vychozu 1 karticka a 1 otazka ve formularich
   addCardRow();
   addQuestionRow();
 

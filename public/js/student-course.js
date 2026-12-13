@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const setsListEl = document.getElementById('flashcard-sets-list');
   const quizzesListEl = document.getElementById('quizzes-list');
 
-  // Elementy přehrávače kartiček
+  // Elementy prehravace karticek
   const fcPlayer = document.getElementById('flashcard-player');
   const fcTitle = document.getElementById('player-set-title');
   const fcProgress = document.getElementById('player-progress');
@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  // Elementy kvízu
+  // Elementy kvizu
   const quizPlayer = document.getElementById('quiz-player');
   const quizTitle = document.getElementById('quiz-player-title');
   const quizTimerEl = document.getElementById('quiz-timer');
@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     submitQuiz(false);
   });
 
-  // Načtení detailu kurzu
+  // Nacteni detailu kurzu
   try {
     const course = await apiFetch(`/courses/${courseId}`);
     titleEl.textContent = course.titulek;

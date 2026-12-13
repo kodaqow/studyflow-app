@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Pokud už je uživatel přihlášený, přesměruj ho rovnou na jeho dashboard
+  // Pokud uz je uzivatel prihlaseny, presmeruje ho rovnou na jeho dashboard
   const existingUser = getUser();
   if (getToken() && existingUser) {
     redirectByRole(existingUser);

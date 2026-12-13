@@ -34,12 +34,6 @@ app.use('/api/auth', authRoutes);
 app.use('/api/courses', courseRoutes);
 app.use('/api', studyRoutes);
 
-// Budouci API routy
-// const authRoutes = require('./routes/auth');
-// const courseRoutes = require('./routes/courses');
-// app.use('/api/auth', authRoutes);
-// app.use('/api/courses', courseRoutes);
-
 // Osetreni neexistujiciho endpointu
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Endpoint neexistuje.' });

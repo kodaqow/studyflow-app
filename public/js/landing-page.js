@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const heroActionsEl = document.getElementById('hero-actions');
   const coursesListEl = document.getElementById('public-courses-list');
 
-  // Pokud už je uživatel přihlášený, nabídneme přímý vstup do jeho přehledu
+  // Pokud uz je uzivatel pzihlaseny, nabudneme primy vstup do jeho prehledu
   if (token && user) {
     const dashboardUrl = user.role === 'teacher'
       ? '/lecturer/lecturer-dashboard.html'
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     heroActionsEl.appendChild(mainCta);
   }
 
-  // Veřejný výpis kurzů z GET /api/courses
+  // Verejny vypis kurzu z GET /api/courses
   try {
     const courses = await apiFetch('/courses');
     coursesListEl.innerHTML = '';
