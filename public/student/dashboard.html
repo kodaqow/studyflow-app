@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow | Studentský přehled</title>
+  <link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+  <header>
+    <a href="/student/dashboard.html">StudyFlow</a>
+    <div>
+      <span id="user-info"></span>
+      <button type="button" id="logout-btn">Odhlásit se</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Studentský přehled</h1>
+
+    <!-- Připojení ke kurzu přes přístupový kód -->
+    <section aria-labelledby="join-heading">
+      <h2 id="join-heading">Připojit se ke kurzu</h2>
+      <form id="join-course-form">
+        <label for="access-code">Přístupový kód kurzu</label>
+        <input type="text" id="access-code" required maxlength="8" placeholder="Např. WEB247K">
+        <button type="submit">Připojit se</button>
+      </form>
+      <p id="join-message" role="status"></p>
+    </section>
+
+    <hr>
+
+    <!-- Moje zapsané kurzy -->
+    <section aria-labelledby="courses-heading">
+      <h2 id="courses-heading">Moje kurzy</h2>
+      <div id="my-courses-list">Načítám kurzy...</div>
+    </section>
+
+    <hr>
+
+    <!-- Historie výsledků kvízů -->
+    <section aria-labelledby="results-heading">
+      <h2 id="results-heading">Moje výsledky kvízů</h2>
+      <div id="my-results-list">Načítám výsledky...</div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/student-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow | Detail kurzu</title>
+  <link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+  <header>
+    <a href="/student/dashboard.html">← Zpět na přehled kurzů</a>
+    <div>
+      <span id="user-info"></span>
+      <button type="button" id="logout-btn">Odhlásit se</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="course-header">
+      <h1 id="course-title">Načítám kurz...</h1>
+      <p id="course-teacher"></p>
+      <p id="course-desc"></p>
+    </section>
+
+    <hr>
+
+    <!-- Seznam sad kartiček -->
+    <section aria-labelledby="sets-heading">
+      <h2 id="sets-heading">Sady studijních kartiček</h2>
+      <div id="flashcard-sets-list"></div>
+    </section>
+
+    <!-- Interaktivní přehrávač kartiček (zobrazí se po výběru sady) -->
+    <section id="flashcard-player" hidden>
+      <h3 id="player-set-title"></h3>
+      <p id="player-progress"></p>
+      <article>
+        <p><strong>Pojem:</strong> <span id="card-term"></span></p>
+        <p id="card-definition-box" hidden><strong>Definice:</strong> <span id="card-definition"></span></p>
+      </article>
+      <div>
+        <button type="button" id="flip-card-btn">Zobrazit / skrýt definici</button>
+        <button type="button" id="prev-card-btn">Předchozí</button>
+        <button type="button" id="next-card-btn">Další</button>
+        <button type="button" id="close-player-btn">Zavřít sadu</button>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- Seznam kvízů -->
+    <section aria-labelledby="quizzes-heading">
+      <h2 id="quizzes-heading">Kvízy</h2>
+      <div id="quizzes-list"></div>
+    </section>
+
+    <!-- Interaktivní formulář kvízu (zobrazí se po spuštění kvízu) -->
+    <section id="quiz-player" hidden>
+      <h3 id="quiz-player-title"></h3>
+      <form id="quiz-form">
+        <div id="quiz-questions-container"></div>
+        <button type="submit">Odeslat a vyhodnotit kvíz</button>
+        <button type="button" id="close-quiz-btn">Zrušit kvíz</button>
+      </form>
+      <p id="quiz-result-box" role="status"></p>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/student-course.js"></script>
+</body>
+</html>
